@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Madeline Sotirelis | Portfolio</title>
 
-  <!-- Google Fonts -->
+  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,13 +14,14 @@
 </head>
 <body>
 
-<!-- DECORATIVE DOODLE LAYER (parallax on scroll) -->
-<div class="doodles" aria-hidden="true">
-</div>
+<!-- Doodles go here. Add each drawing like this:
+       <img class="doodle d-name" data-speed="0.2" src="assets/name.png" alt="">
+     data-speed is how fast it drifts on scroll (0.1 slow, 0.4 fast).
+     Position it in style.css with something like:
+       .doodle.d-name { top: 200px; left: 5%; width: 50px; } -->
+<div class="doodles" aria-hidden="true"></div>
 
-<!-- Soft translucent watercolor-style background shapes, also drift on
-     scroll for a bit of interactivity while the hand-drawn doodles are
-     still being made. Purely decorative, sits behind everything. -->
+<!-- background watercolor blobs, they drift on scroll -->
 <div class="watercolors" aria-hidden="true">
   <div class="doodle watercolor-shape wc-1" data-speed="0.08"></div>
   <div class="doodle watercolor-shape wc-2" data-speed="0.15"></div>
@@ -35,11 +36,9 @@
   <div class="doodle watercolor-shape wc-11" data-speed="0.11"></div>
 </div>
 
-
-<!-- HERO SECTION -->
+<!-- hero -->
 <header class="hero">
-  <!-- Watercolor blobs painted directly in the hero, since the hero's own
-       background sits above the page-wide ones and was hiding them here. -->
+  <!-- the hero background covers the page-wide blobs, so it gets its own -->
   <div class="hero-watercolors" aria-hidden="true">
     <div class="watercolor-shape hero-wc-1"></div>
     <div class="watercolor-shape hero-wc-2"></div>
@@ -56,7 +55,7 @@
     <div class="hero-right">
       <div class="photo-frame">
         <img src="assets/headshotFun.jpg" alt="Headshot of Madeline Sotirelis">
-        <!-- sparse little stars around the photo -->
+        <!-- twinkling stars around the photo -->
         <span class="star s1" aria-hidden="true"></span>
         <span class="star s2" aria-hidden="true"></span>
         <span class="star s3" aria-hidden="true"></span>
@@ -66,8 +65,7 @@
       </div>
     </div>
 
-    <!-- Bio as three speech bubbles coming out of the headshot.
-         TO SWAP IN NEW BIO TEXT: just replace the text inside each <p>. -->
+    <!-- bio, one speech bubble per paragraph -->
     <div class="hero-bubbles">
       <div class="bio-bubble b1">
         <p>I'm a Creative Technology &amp; Design student at CU Boulder, exploring graphic design, interactive coding, 3D modeling, and physical prototyping. Ideation and prototyping are my strong suits.</p>
@@ -83,31 +81,31 @@
   </div>
 </header>
 
-<!-- Take a look indicator -->
+<!-- hint under the hero, hidden once a tab is opened -->
 <div class="take-a-look">↓ take a look ↓</div>
 
-<!-- NAVIGATION -->
+<!-- tabs -->
 <nav>
   <ul>
-    <li onclick="showSection('graphic', this)" class="active">Graphic Design</li>
-    <li onclick="showSection('interactive', this)">Interactive</li>
-    <li onclick="showSection('physical', this)">3D &amp; Physical Models</li>
+    <li class="active" data-section="graphic">Graphic Design</li>
+    <li data-section="interactive">Interactive</li>
+    <li data-section="physical">3D &amp; Physical Models</li>
   </ul>
 </nav>
 
-<!-- Persistent contact button, always accessible top-right -->
-<button class="contact-fab" onclick="showSection('contact')">Contact</button>
+<!-- contact button, always visible top right -->
+<button class="contact-fab" data-section="contact">Contact</button>
 
-<!-- SECTIONS -->
+<!-- graphic design -->
 <section id="graphic" class="content">
   <h2>Graphic Design</h2>
 
-  <!-- Poster Mailer Project -->
+  <!-- Colorado Symphony mailer -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
-        <img src="assets/postermailer1.jpeg" alt="postermailer1.jpeg">
-        <img src="assets/postermailer2.jpeg" alt="postermailer2.jpeg">
+        <img src="assets/postermailer1.jpeg" alt="Colorado Symphony poster mailer, front">
+        <img src="assets/postermailer2.jpeg" alt="Colorado Symphony poster mailer, back with concert details">
       </div>
     </div>
     <div class="project-text">
@@ -116,7 +114,7 @@
     </div>
   </div>
 
-  <!-- Chet Atkins Album Art -->
+  <!-- Chet Atkins album art -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
@@ -130,12 +128,12 @@
     </div>
   </div>
 
-  <!-- Accordion Book Project -->
+  <!-- song accordion booklet -->
   <div class="project">
     <div class="project-media">
       <div class="project-images stacked">
-        <img src="assets/accordian1.jpeg" alt="accordian1.jpeg">
-        <img src="assets/accordian2.jpeg" alt="accordian2.jpeg">
+        <img src="assets/accordian1.jpeg" alt="Song accordion booklet for Instant Crush, typography panels">
+        <img src="assets/accordian2.jpeg" alt="Song accordion booklet for Instant Crush, more typography panels">
       </div>
     </div>
     <div class="project-text">
@@ -144,11 +142,11 @@
     </div>
   </div>
 
-  <!-- Crawfish Flyer Project -->
+  <!-- nonprofit event flyer -->
   <div class="project">
     <div class="project-media">
       <div class="project-images single">
-        <img src="assets/crawfishSS.jpeg" alt="crawfishSS.jpeg">
+        <img src="assets/crawfishSS.jpeg" alt="Crawfish boil flyer for a non-profit event">
       </div>
     </div>
     <div class="project-text">
@@ -158,15 +156,16 @@
   </div>
 </section>
 
+<!-- interactive -->
 <section id="interactive" class="content hidden">
   <h2>Interactive / Creative Coding</h2>
 
-  <!-- SONG FINDER -->
+  <!-- Song Finder -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
-        <img src="assets/wordsearch.jpeg" alt="Song Finder Web App Screenshot 1">
-        <img src="assets/snippet.jpeg" alt="Song Finder Web App Screenshot 2">
+        <img src="assets/wordsearch.jpeg" alt="Song Finder search results for the word madeline">
+        <img src="assets/snippet.jpeg" alt="Song Finder song details with audio preview">
       </div>
     </div>
     <div class="project-text">
@@ -180,7 +179,7 @@
     </div>
   </div>
 
-  <!-- BEE BOMB WEBSITE -->
+  <!-- Bee Bomb -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
@@ -199,7 +198,7 @@
     </div>
   </div>
 
-  <!-- RADIO RIFT -->
+  <!-- Radio Rift -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
@@ -214,16 +213,9 @@
       </p>
     </div>
     <div class="project-full">
-      <div class="game-embed-wrap" style="max-width: 800px;">
+      <div class="game-embed-wrap" style="--embed-max-width: 800px;">
         <div class="game-embed-inner" id="radiorift-embed-inner" data-base-width="800" data-base-height="620">
-          <iframe
-            data-src="radiorift/index.html?embed=1"
-            title="Radio Rift game"
-            width="800"
-            height="620"
-            frameborder="0"
-            loading="lazy">
-          </iframe>
+          <iframe data-src="radiorift/index.html?embed=1" title="Radio Rift game" width="800" height="620" loading="lazy"></iframe>
         </div>
       </div>
       <a href="radiorift/index.html" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -232,56 +224,43 @@
     </div>
   </div>
 
-  <!-- DUEL DASH -->
+  <!-- BTU Lab redesign -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
-        <img src="assets/titlescreen.jpeg" alt="Duel Dash Game Screenshot 1">
-        <img src="assets/gameplay.jpeg" alt="Duel Dash Game Screenshot 2">
+        <img src="assets/btu1.jpg" alt="BTU Lab redesign, Rules and Safety page with color-coded cards">
+        <img src="assets/btu2.jpg" alt="BTU Lab redesign, Laser Cutting page with equipment list">
       </div>
     </div>
     <div class="project-text">
-      <h3>Duel Dash (p5.js Game)</h3>
+      <h3>BTU Lab Website Redesign</h3>
       <p>
-        A fast-paced two-player game built with p5.js where users can select a character and race against each other in a WASD vs IJKL keys setup. The game features simple mechanics, colorful graphics, and a fun competitive element. I implemented a finite state machine to manage game states like start screen, gameplay, and game over, ensuring smooth transitions and an engaging user experience. All iconography, graphics, and animations were created by me using Procreate.
+        A web design class project where my partner and I redesigned the website for the BTU Lab, a community makerspace at CU Boulder, to make it more accessible, more aesthetic, and more interactive. We built everything ourselves in HTML and CSS, from the layout and color system to the dropdown and mobile menus. We focused on readable color-coded cards, keyboard-friendly navigation, alt text on every image, and a layout that holds up on a phone.
       </p>
-    </div>
-    <div class="project-full">
-      <div class="game-embed-wrap">
-        <div class="game-embed-inner" id="game-embed-inner" data-base-width="1000" data-base-height="560">
-          <iframe
-            data-src="game/index.html"
-            title="Duel Dash game"
-            width="1000"
-            height="560"
-            frameborder="0"
-            loading="lazy">
-          </iframe>
-        </div>
-      </div>
-      <a href="game/index.html" target="_blank" rel="noopener noreferrer" class="project-link">
-        Play Fullscreen →
+      <!-- add a "View Live Site" link here once the project is hosted -->
+      <a href="https://github.com/msot0/fa26-2200-midterm" target="_blank" rel="noopener noreferrer" class="project-link">
+        View Code →
       </a>
     </div>
   </div>
 
-  <!-- SITE NOTE -->
   <p class="site-note">
     This portfolio website was designed and coded by me using HTML, CSS, and JavaScript! c:
   </p>
 </section>
 
+<!-- 3D and physical -->
 <section id="physical" class="content hidden">
   <h2>3D &amp; Physical Models</h2>
 
-  <!-- LASER CUT LAMP -->
+  <!-- laser cut lamp -->
   <div class="project">
     <div class="project-media">
       <div class="project-images grid-2x2 square">
-        <img src="assets/lamp_34angle.jpg" alt="Lamp 3D model, 3/4 angle">
-        <img src="assets/lamp_wormseye.jpg" alt="Lamp 3D model, worm's eye view">
-        <img src="assets/lamp_photo1.jpg" alt="Finished acrylic lamp, photo 1">
-        <img src="assets/lamp_photo2.jpg" alt="Finished acrylic lamp, photo 2">
+        <img src="assets/lamp_34angle.jpg" alt="Lamp 3D model, angled view">
+        <img src="assets/lamp_wormseye.jpg" alt="Lamp 3D model, view from below">
+        <img src="assets/lamp_photo1.jpg" alt="Finished acrylic lamp on a desk, view 1">
+        <img src="assets/lamp_photo2.jpg" alt="Finished acrylic lamp on a desk, view 2">
       </div>
     </div>
     <div class="project-text">
@@ -292,7 +271,7 @@
     </div>
   </div>
 
-  <!-- SPICE RACK (BUILT) -->
+  <!-- spice rack -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
@@ -308,14 +287,14 @@
     </div>
   </div>
 
-  <!-- SPICE BLEND PACK -->
+  <!-- spice blend packaging -->
   <div class="project">
     <div class="project-media">
       <div class="project-images grid-2x2">
-        <img src="assets/info1.jpeg" alt="Spice model 1">
-        <img src="assets/info2.jpeg" alt="Spice model 2">
-        <img src="assets/info3.jpeg" alt="Spice model 3">
-        <img src="assets/3dmodel.jpeg" alt="Spice model 4">
+        <img src="assets/info1.jpeg" alt="Spice blend pack label design">
+        <img src="assets/info2.jpeg" alt="Spice blend box flat layout">
+        <img src="assets/info3.jpeg" alt="Spice blend box panel text">
+        <img src="assets/3dmodel.jpeg" alt="Spice blend box 3D model">
       </div>
     </div>
     <div class="project-text">
@@ -326,7 +305,7 @@
     </div>
   </div>
 
-  <!-- GUITAR STAND -->
+  <!-- guitar stand -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side uniform">
@@ -342,12 +321,12 @@
     </div>
   </div>
 
-  <!-- GO-KART -->
+  <!-- go-kart -->
   <div class="project">
     <div class="project-media">
       <div class="project-images side-by-side">
-        <img src="assets/KartPers1.jpg" alt="Go-Kart concept 1">
-        <img src="assets/KartPers4.jpg" alt="Go-Kart concept 2">
+        <img src="assets/KartPers1.jpg" alt="Recycled go-kart concept, perspective 1">
+        <img src="assets/KartPers4.jpg" alt="Recycled go-kart concept, perspective 2">
       </div>
     </div>
     <div class="project-text">
@@ -360,6 +339,7 @@
 
 </section>
 
+<!-- contact -->
 <section id="contact" class="content hidden">
   <h2>Contact</h2>
 
@@ -371,16 +351,21 @@
       <div class="contact-links">
         <a href="mailto:mj.sotirelis2@gmail.com" class="project-link">✉ mj.sotirelis2@gmail.com</a>
         <a href="https://www.linkedin.com/in/madeline-sotirelis-631549330" target="_blank" rel="noopener noreferrer" class="project-link">in LinkedIn</a>
-        <a href="assets/MadelineSotirelis_Resume.pdf" download class="project-link resume-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Resume</a>
+        <a href="assets/Madeline_Sotirelis_Resume.pdf" download class="project-link resume-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"/>
+            <path d="M7 11l5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          Resume
+        </a>
       </div>
     </div>
 
-    <!-- Event decor photo carousel: swipe on mobile, arrows on desktop.
-         Replace the placeholder slides below with real <img> tags once
-         you have photos, just swap the .carousel-slide contents. -->
+    <!-- event decor photos, one .carousel-slide per photo -->
     <div class="carousel" id="event-carousel">
-      <button class="carousel-arrow prev" onclick="carouselMove(-1)" aria-label="Previous photo">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <button class="carousel-arrow prev" data-carousel="-1" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none">
           <path d="M15 6l-6 6 6 6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
@@ -394,8 +379,8 @@
         </div>
       </div>
 
-      <button class="carousel-arrow next" onclick="carouselMove(1)" aria-label="Next photo">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <button class="carousel-arrow next" data-carousel="1" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none">
           <path d="M9 6l6 6-6 6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
@@ -406,7 +391,5 @@
 <footer>made with love (and a lot of green) | Madeline Sotirelis © 2026</footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
-<!-- Madeline Sotirelis Portfolio Web -->

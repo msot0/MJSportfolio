@@ -1,24 +1,22 @@
-// ---------- SECTION NAV ----------
-function showSection(id, el) {
+// Section tabs
+
+function showSection(id, tab) {
   const target = document.getElementById(id);
 
-  document.querySelectorAll(".content").forEach(section => {
-    section.classList.add("hidden");
-  });
+  document.querySelectorAll(".content").forEach(section => section.classList.add("hidden"));
   target.classList.remove("hidden");
 
   document.querySelectorAll("nav li").forEach(li => li.classList.remove("active"));
-  if (el) el.classList.add("active");
+  if (tab) tab.classList.add("active");
 
   const lookText = document.querySelector(".take-a-look");
   if (lookText) lookText.style.display = "none";
 
   window.scrollTo({ top: document.querySelector("nav").offsetTop, behavior: "smooth" });
 
-  // Embedded games (Duel Dash, Radio Rift) use data-src instead of src so they
-  // don't load - or make any sound - until their tab is actually open.
-  // Leaving a tab fully unloads its iframe (src = "") so any playing audio
-  // stops immediately instead of continuing in the background.
+  // Game iframes keep their address in data-src so they don't load (or play
+  // sound) until their tab is open. Leaving the tab clears src, which stops
+  // any audio right away.
   document.querySelectorAll(".content iframe[data-src]").forEach(frame => {
     if (target.contains(frame)) {
       if (!frame.getAttribute("src")) {
@@ -33,7 +31,13 @@ function showSection(id, el) {
   resizeGameEmbeds();
 }
 
-// ---------- PARALLAX DOODLES ----------
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => showSection(button.dataset.section, button.closest("nav li")));
+});
+
+
+// Parallax for the background shapes (and doodles, once they're added)
+
 const doodles = document.querySelectorAll(".doodle");
 
 function updateParallax() {
@@ -46,44 +50,47 @@ function updateParallax() {
 
 let ticking = false;
 window.addEventListener("scroll", () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      updateParallax();
-      ticking = false;
-    });
-    ticking = true;
-  }
+  if (ticking) return;
+  ticking = true;
+  window.requestAnimationFrame(() => {
+    updateParallax();
+    ticking = false;
+  });
 });
 updateParallax();
 
-// ---------- SCROLL REVEAL FOR PROJECT CARDS ----------
-const revealObserver = new IntersectionObserver((entries) => {
+
+// Projects slide in the first time they scroll into view
+
+const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("in-view");
-      revealObserver.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("in-view");
+    revealObserver.unobserve(entry.target);
   });
 }, { threshold: 0.15 });
 
-document.querySelectorAll(".project").forEach(card => revealObserver.observe(card));
+document.querySelectorAll(".project").forEach(project => revealObserver.observe(project));
 
-// ---------- RESPONSIVE GAME EMBEDS ----------
-// Each embedded game is a fixed-size page. Scale it down to fit any screen
-// width (phones included) while keeping everything proportional, instead
-// of cropping or forcing horizontal scroll. Reads base size from data-*
-// attributes so multiple games with different native sizes all work.
+
+// Game embeds
+// Each game is a fixed-size page, so scale it down to fit the screen
+// instead of cropping it. The native size comes from the data-base-width
+// and data-base-height attributes.
+
 function resizeGameEmbeds() {
   document.querySelectorAll(".game-embed-inner").forEach(inner => {
     const frame = inner.querySelector("iframe");
     if (!frame) return;
+
     const baseWidth = parseInt(inner.dataset.baseWidth, 10) || frame.width || 1000;
     const baseHeight = parseInt(inner.dataset.baseHeight, 10) || frame.height || 560;
-    const wrap = inner.parentElement;
-    const containerWidth = wrap.clientWidth;
-    if (!containerWidth) return; // not visible yet - the ResizeObserver below will catch it once it is
+    const availableWidth = inner.parentElement.clientWidth;
 
-    const scale = Math.min(1, containerWidth / baseWidth);
+    // hidden tab, the ResizeObserver below runs this again once it's visible
+    if (!availableWidth) return;
+
+    const scale = Math.min(1, availableWidth / baseWidth);
 
     frame.style.width = baseWidth + "px";
     frame.style.height = baseHeight + "px";
@@ -96,51 +103,53 @@ window.addEventListener("resize", resizeGameEmbeds);
 window.addEventListener("load", resizeGameEmbeds);
 resizeGameEmbeds();
 
-// A ResizeObserver is the reliable fix here: it fires the instant a
-// game-embed-wrap actually changes size, including the moment a hidden
-// tab (display:none, width 0) becomes visible again - which is exactly
-// the case the old resize/load-only approach could miss and leave
-// un-scaled, full-size, and clipped by the card's rounded corners.
+// Plain resize events miss a hidden tab becoming visible, this doesn't
 if (window.ResizeObserver) {
-  const gameResizeObserver = new ResizeObserver(() => resizeGameEmbeds());
-  document.querySelectorAll(".game-embed-wrap").forEach(wrap => gameResizeObserver.observe(wrap));
+  const embedObserver = new ResizeObserver(resizeGameEmbeds);
+  document.querySelectorAll(".game-embed-wrap").forEach(wrap => embedObserver.observe(wrap));
 }
 
-// ---------- EVENT PHOTO CAROUSEL ----------
-// Click arrows, swipe on mobile (native scroll-snap handles touch), or
-// click-and-drag with a mouse (added below since the scrollbar is hidden
-// for looks, which otherwise leaves desktop mouse users with no way to
-// scroll besides the arrow buttons).
+
+// Event photo carousel
+// Arrows scroll one slide, phones swipe (scroll-snap), and the mouse drag
+// below covers desktop since the scrollbar is hidden.
+
 const carouselTrack = document.getElementById("carousel-track");
 
 function carouselMove(direction) {
-  if (!carouselTrack) return;
-  const slide = carouselTrack.querySelector(".carousel-slide");
+  const slide = carouselTrack && carouselTrack.querySelector(".carousel-slide");
   if (!slide) return;
-  const slideWidth = slide.getBoundingClientRect().width + 16; // + gap
-  carouselTrack.scrollBy({ left: direction * slideWidth, behavior: "smooth" });
+
+  const gap = 16;
+  const distance = slide.getBoundingClientRect().width + gap;
+  carouselTrack.scrollBy({ left: direction * distance, behavior: "smooth" });
 }
+
+document.querySelectorAll("[data-carousel]").forEach(button => {
+  button.addEventListener("click", () => carouselMove(Number(button.dataset.carousel)));
+});
 
 if (carouselTrack) {
   let isDragging = false;
+  let didDrag = false;
   let dragStartX = 0;
   let scrollStartLeft = 0;
-  let didDrag = false;
 
-  carouselTrack.addEventListener("mousedown", (e) => {
+  carouselTrack.addEventListener("mousedown", e => {
     isDragging = true;
     didDrag = false;
-    carouselTrack.classList.add("dragging");
     dragStartX = e.pageX;
     scrollStartLeft = carouselTrack.scrollLeft;
+    carouselTrack.classList.add("dragging");
   });
 
-  window.addEventListener("mousemove", (e) => {
+  window.addEventListener("mousemove", e => {
     if (!isDragging) return;
     e.preventDefault();
-    const delta = e.pageX - dragStartX;
-    if (Math.abs(delta) > 4) didDrag = true;
-    carouselTrack.scrollLeft = scrollStartLeft - delta;
+
+    const distance = e.pageX - dragStartX;
+    if (Math.abs(distance) > 4) didDrag = true;
+    carouselTrack.scrollLeft = scrollStartLeft - distance;
   });
 
   window.addEventListener("mouseup", () => {
@@ -149,9 +158,10 @@ if (carouselTrack) {
     carouselTrack.classList.remove("dragging");
   });
 
-  // Prevent a drag from also being read as a click on whatever's underneath
-  // (e.g. an image), since mouseup fires on the element under the cursor.
-  carouselTrack.addEventListener("click", (e) => {
-    if (didDrag) { e.preventDefault(); e.stopPropagation(); }
+  // a drag shouldn't count as a click on the photo under the cursor
+  carouselTrack.addEventListener("click", e => {
+    if (!didDrag) return;
+    e.preventDefault();
+    e.stopPropagation();
   }, true);
 }
