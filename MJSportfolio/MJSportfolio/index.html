@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madeline Sotirelis | Portfolio</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Doodles go here. Add each drawing like this:
+       <img class="doodle d-name" data-speed="0.2" src="assets/name.png" alt="">
+     data-speed is how fast it drifts on scroll (0.1 slow, 0.4 fast).
+     Position it in style.css with something like:
+       .doodle.d-name { top: 200px; left: 5%; width: 50px; } -->
+<div class="doodles" aria-hidden="true"></div>
+
+<!-- background watercolor blobs, they drift on scroll -->
+<div class="watercolors" aria-hidden="true">
+  <div class="doodle watercolor-shape wc-1" data-speed="0.08"></div>
+  <div class="doodle watercolor-shape wc-2" data-speed="0.15"></div>
+  <div class="doodle watercolor-shape wc-3" data-speed="0.1"></div>
+  <div class="doodle watercolor-shape wc-4" data-speed="0.18"></div>
+  <div class="doodle watercolor-shape wc-5" data-speed="0.06"></div>
+  <div class="doodle watercolor-shape wc-6" data-speed="0.12"></div>
+  <div class="doodle watercolor-shape wc-7" data-speed="0.09"></div>
+  <div class="doodle watercolor-shape wc-8" data-speed="0.16"></div>
+  <div class="doodle watercolor-shape wc-9" data-speed="0.07"></div>
+  <div class="doodle watercolor-shape wc-10" data-speed="0.14"></div>
+  <div class="doodle watercolor-shape wc-11" data-speed="0.11"></div>
+</div>
+
+<!-- hero -->
+<header class="hero">
+  <!-- the hero background covers the page-wide blobs, so it gets its own -->
+  <div class="hero-watercolors" aria-hidden="true">
+    <div class="watercolor-shape hero-wc-1"></div>
+    <div class="watercolor-shape hero-wc-2"></div>
+    <div class="watercolor-shape hero-wc-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="eyebrow">Howdy, I'm</span>
+      <h1><span class="mj-monogram" aria-hidden="true">MJ</span>Madeline<span class="last">Sotirelis</span></h1>
+      <p class="email"><a href="mailto:mj.sotirelis2@gmail.com">mj.sotirelis2@gmail.com</a></p>
+      <h2>Creative Technology &amp; Design</h2>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-frame">
+        <img src="assets/headshotFun.jpg" alt="Headshot of Madeline Sotirelis">
+        <!-- twinkling stars around the photo -->
+        <span class="star s1" aria-hidden="true"></span>
+        <span class="star s2" aria-hidden="true"></span>
+        <span class="star s3" aria-hidden="true"></span>
+        <span class="star s4" aria-hidden="true"></span>
+        <span class="star s5" aria-hidden="true"></span>
+        <span class="star s6" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- bio, one speech bubble per paragraph -->
+    <div class="hero-bubbles">
+      <div class="bio-bubble b1">
+        <p>I'm a Creative Technology &amp; Design student at CU Boulder, exploring graphic design, interactive coding, 3D modeling, and physical prototyping. Ideation and prototyping are my strong suits.</p>
+      </div>
+      <div class="bio-bubble b2">
+        <p>I like being able to fully understand a problem and explore a variety of creative ways to solve it, in ways that leave a client happy and intrigue others. I'm especially drawn to developmental toy design, and I'm working toward a career where I can combine hands-on fabrication with playful, human-centered thinking for kids and families.</p>
+      </div>
+      <div class="bio-bubble b3">
+        <p>I'm proficient in the Adobe Suite, SketchUp, Figma, and HTML/CSS/JavaScript. I love the process of bringing an idea to life, whether that's through a sketch, a prototype, or a working interface. Outside of school, I also do audio design, mixing, and mastering for my job, so sound and music are a big part of how I think about creative work too.</p>
+      </div>
+      <p class="hero-signoff">I hope you enjoy looking through my work, and feel free to reach out with any questions or project ideas!</p>
+    </div>
+  </div>
+</header>
+
+<!-- hint under the hero, hidden once a tab is opened -->
+<div class="take-a-look">↓ take a look ↓</div>
+
+<!-- tabs -->
+<nav>
+  <ul>
+    <li class="active" data-section="graphic">Graphic Design</li>
+    <li data-section="interactive">Interactive</li>
+    <li data-section="physical">3D &amp; Physical Models</li>
+  </ul>
+</nav>
+
+<!-- contact button, always visible top right -->
+<button class="contact-fab" data-section="contact">Contact</button>
+
+<!-- graphic design -->
+<section id="graphic" class="content">
+  <h2>Graphic Design</h2>
+
+  <!-- Colorado Symphony mailer -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/postermailer1.jpeg" alt="Colorado Symphony poster mailer, front">
+        <img src="assets/postermailer2.jpeg" alt="Colorado Symphony poster mailer, back with concert details">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Colorado Symphony Poster Mailer</h3>
+      <p>A poster mailer design project made using Adobe Illustrator and Photoshop used to advertise the upcoming Colorado Symphony Orchestra performances. Utilizing color, space, and visual hierarchy to create an engaging design that captures the essence of the orchestra.</p>
+    </div>
+  </div>
+
+  <!-- Chet Atkins album art -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/chet1.jpg" alt="Chet Atkins with Doc Martin album art, version 1">
+        <img src="assets/chet2.jpg" alt="Chet Atkins with Doc Martin album art, version 2">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Chet Atkins &amp; Doc Martin Sessions</h3>
+      <p>Someone I knew found old studio recordings of Chet Atkins and Doc Martin playing together on a few songs, just a casual session between the two of them. I designed album art to give those recordings a home, exploring two different visual directions for the same set of sessions.</p>
+    </div>
+  </div>
+
+  <!-- song accordion booklet -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images stacked">
+        <img src="assets/accordian1.jpeg" alt="Song accordion booklet for Instant Crush, typography panels">
+        <img src="assets/accordian2.jpeg" alt="Song accordion booklet for Instant Crush, more typography panels">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Song Accordion Booklet</h3>
+      <p>A graphic design project exploring typography, layout, and color to help expand on the story of the song "Instant Crush" by Daft Punk featuring Julian Casablancas. Focusing on typography being an important medium for storytelling.</p>
+    </div>
+  </div>
+
+  <!-- nonprofit event flyer -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images single">
+        <img src="assets/crawfishSS.jpeg" alt="Crawfish boil flyer for a non-profit event">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Non-Profit Event Flyer</h3>
+      <p>A flyer I designed for a local nonprofit organization. I used Adobe Photoshop to create all the iconography outside of the pre-existing logo for SAFSN. Using vibrant colors and structured hierarchy to create an engaging design that promotes the event.</p>
+    </div>
+  </div>
+</section>
+
+<!-- interactive -->
+<section id="interactive" class="content hidden">
+  <h2>Interactive / Creative Coding</h2>
+
+  <!-- Song Finder -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/wordsearch.jpeg" alt="Song Finder search results for the word madeline">
+        <img src="assets/snippet.jpeg" alt="Song Finder song details with audio preview">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Song Finder Web App</h3>
+      <p>
+        An interactive web app that lets users search for songs using the iTunes API. Results display album art, title, and artist, with a modal view for additional details and audio previews. Built with JavaScript, JSON data handling, and a finite state machine to manage smooth UI interactions. Helps users discover music in a fun and engaging way, showcasing my skills in web development and interactive design.
+      </p>
+      <a href="https://msot0.github.io/FinalProject/" target="_blank" rel="noopener noreferrer" class="project-link">
+        View Live App →
+      </a>
+    </div>
+  </div>
+
+  <!-- Bee Bomb -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/beebomb1.jpeg" alt="Bee Bomb Website Homepage">
+        <img src="assets/beebomb2.jpeg" alt="Bee Bomb Website Products Page">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Bee Bomb Honey Website</h3>
+      <p>
+        A fully designed and developed website for a local honey company, focused on clean branding, product presentation, and user experience. Built and deployed using modern web tools, with attention to layout, typography, and responsive design to create a polished, professional storefront. Intended to help outreach, to inform possible customers and promote the company's products.
+      </p>
+      <a href="https://bee-bomb-website.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link">
+        View Live Site →
+      </a>
+    </div>
+  </div>
+
+  <!-- Radio Rift -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/radiorift2.jpg" alt="Radio Rift overworld screenshot">
+        <img src="assets/radiorift1.jpg" alt="Radio Rift battle screenshot">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Radio Rift (Browser Game)</h3>
+      <p>
+        A side-scrolling battle game I built in JavaScript and HTML5 Canvas, where you fight your way through rhythm-timed encounters across a series of levels. I used AI tools to help me prototype and debug faster, but the concept, visuals, and level design are all mine.
+      </p>
+    </div>
+    <div class="project-full">
+      <div class="game-embed-wrap" style="--embed-max-width: 800px;">
+        <div class="game-embed-inner" id="radiorift-embed-inner" data-base-width="800" data-base-height="620">
+          <iframe data-src="radiorift/index.html?embed=1" title="Radio Rift game" width="800" height="620" loading="lazy"></iframe>
+        </div>
+      </div>
+      <a href="radiorift/index.html" target="_blank" rel="noopener noreferrer" class="project-link">
+        Play Fullscreen →
+      </a>
+    </div>
+  </div>
+
+  <!-- BTU Lab redesign -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/btu1.jpg" alt="BTU Lab redesign, Rules and Safety page with color-coded cards">
+        <img src="assets/btu2.jpg" alt="BTU Lab redesign, Laser Cutting page with equipment list">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>BTU Lab Website Redesign</h3>
+      <p>
+        A web design class project where my partner and I redesigned the website for the BTU Lab, a community makerspace at CU Boulder, to make it more accessible, more aesthetic, and more interactive. We built everything ourselves in HTML and CSS, from the layout and color system to the dropdown and mobile menus. We focused on readable color-coded cards, keyboard-friendly navigation, alt text on every image, and a layout that holds up on a phone.
+      </p>
+      <!-- add a "View Live Site" link here once the project is hosted -->
+      <a href="https://github.com/msot0/fa26-2200-midterm" target="_blank" rel="noopener noreferrer" class="project-link">
+        View Code →
+      </a>
+    </div>
+  </div>
+
+  <p class="site-note">
+    This portfolio website was designed and coded by me using HTML, CSS, and JavaScript! c:
+  </p>
+</section>
+
+<!-- 3D and physical -->
+<section id="physical" class="content hidden">
+  <h2>3D &amp; Physical Models</h2>
+
+  <!-- laser cut lamp -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images grid-2x2 square">
+        <img src="assets/lamp_34angle.jpg" alt="Lamp 3D model, angled view">
+        <img src="assets/lamp_wormseye.jpg" alt="Lamp 3D model, view from below">
+        <img src="assets/lamp_photo1.jpg" alt="Finished acrylic lamp on a desk, view 1">
+        <img src="assets/lamp_photo2.jpg" alt="Finished acrylic lamp on a desk, view 2">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Laser Cut Acrylic Lamp</h3>
+      <p>
+        A geometric lamp I designed in SketchUp and laser cut from acrylic sheets. I designed the panels to slot together without any adhesive, so the joinery itself becomes part of the look. Since the panels are clear acrylic, the light passes through and reflects off all the angled surfaces, which was the main effect I was going for.
+      </p>
+    </div>
+  </div>
+
+  <!-- spice rack -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/spicerack_shell.jpg" alt="Spice rack shell, primed and unpainted">
+        <img src="assets/spicerack_finished.jpg" alt="Finished spice rack in kitchen">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Built Spice Rack</h3>
+      <p>
+        A wooden spice rack I designed and built to fit a specific gap in my kitchen cabinets. My design changed a bit partway through the build as I adjusted the shelf heights and added the center divider, so the final piece is a little different from where I started, but that's part of the process. I like how it turned out and it fits exactly where I needed it to.
+      </p>
+    </div>
+  </div>
+
+  <!-- spice blend packaging -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images grid-2x2">
+        <img src="assets/info1.jpeg" alt="Spice blend pack label design">
+        <img src="assets/info2.jpeg" alt="Spice blend box flat layout">
+        <img src="assets/info3.jpeg" alt="Spice blend box panel text">
+        <img src="assets/3dmodel.jpeg" alt="Spice blend box 3D model">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Spice Blend Packaging Concept</h3>
+      <p>
+        A conceptual spice blend package designed and 3D modeled to explore form, branding, and usability. The design focuses on structure, visual identity, and how packaging can enhance user interaction. Blending aesthetics and functionality to create a unique and engaging product concept.
+      </p>
+    </div>
+  </div>
+
+  <!-- guitar stand -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side uniform">
+        <img src="assets/model1.jpeg" alt="Guitar stand 3D model">
+        <img src="assets/physical1.jpeg" alt="Physical guitar stand">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Wooden Guitar Stand</h3>
+      <p>
+        A functional guitar stand designed and built using only 2x2 wood and screws. Created as part of a prototyping project, focusing on stability, simplicity, and efficient material use. Used SketchUp for 3D modeling the stand fully and its parts individually.
+      </p>
+    </div>
+  </div>
+
+  <!-- go-kart -->
+  <div class="project">
+    <div class="project-media">
+      <div class="project-images side-by-side">
+        <img src="assets/KartPers1.jpg" alt="Recycled go-kart concept, perspective 1">
+        <img src="assets/KartPers4.jpg" alt="Recycled go-kart concept, perspective 2">
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Recycled Go-Kart Concept</h3>
+      <p>
+        A playful go-kart concept inspired by Mario Kart, designed around the idea of using recycled materials such as aluminum cans. Focused on creativity, form, and imaginative vehicle design.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- contact -->
+<section id="contact" class="content hidden">
+  <h2>Contact</h2>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p class="contact-blurb">
+        Outside of my design and tech work, I freelance as a party and event designer, making custom napkins, koozies, banners, stickers, and other personalized decor pieces. I love turning a client's vision into fun, custom details that make their event feel special. Reach out if you want to collaborate on a project, chat about design work, or get some custom pieces made for your next event!
+      </p>
+      <div class="contact-links">
+        <a href="mailto:mj.sotirelis2@gmail.com" class="project-link">✉ mj.sotirelis2@gmail.com</a>
+        <a href="https://www.linkedin.com/in/madeline-sotirelis-631549330" target="_blank" rel="noopener noreferrer" class="project-link">in LinkedIn</a>
+        <a href="assets/Madeline_Sotirelis_Resume.pdf" download class="project-link resume-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"/>
+            <path d="M7 11l5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          Resume
+        </a>
+      </div>
+    </div>
+
+    <!-- event decor photos, one .carousel-slide per photo -->
+    <div class="carousel" id="event-carousel">
+      <button class="carousel-arrow prev" data-carousel="-1" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M15 6l-6 6 6 6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide">
+          <img src="assets/event1.jpg" alt="Shelley's 50th birthday decor table, seashell theme">
+        </div>
+        <div class="carousel-slide">
+          <img src="assets/event2.jpg" alt="Shelley's 50th birthday balloon arch and banner">
+        </div>
+      </div>
+
+      <button class="carousel-arrow next" data-carousel="1" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M9 6l6 6-6 6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>made with love (and a lot of green) | Madeline Sotirelis © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
